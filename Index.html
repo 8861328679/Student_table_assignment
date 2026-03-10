@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students Table</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:40px;
+}
+
+table{
+border-collapse: collapse;
+width:100%;
+}
+
+table,th,td{
+border:1px solid black;
+padding:10px;
+}
+
+button{
+margin:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Students Table</h2>
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="age" placeholder="Age">
+
+<button onclick="addStudent()">Add Student</button>
+
+<br><br>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Age</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+
+let students=[
+{name:"Rahul",email:"rahul@gmail.com",age:21},
+{name:"Priya",email:"priya@gmail.com",age:22}
+]
+
+function render(){
+
+let body=document.getElementById("tableBody")
+body.innerHTML=""
+
+students.forEach((s,index)=>{
+
+body.innerHTML+=`
+<tr>
+<td>${s.name}</td>
+<td>${s.email}</td>
+<td>${s.age}</td>
+
+<td>
+<button onclick="deleteStudent(${index})">Delete</button>
+</td>
+</tr>
+`
+
+})
+
+}
+
+function addStudent(){
+
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let age=document.getElementById("age").value
+
+if(!name || !email || !age){
+alert("All fields required")
+return
+}
+
+let emailRegex=/^\S+@\S+\.\S+$/
+
+if(!emailRegex.test(email)){
+alert("Invalid email")
+return
+}
+
+students.push({name,email,age})
+
+render()
+
+}
+
+function deleteStudent(index){
+
+if(confirm("Delete student?")){
+students.splice(index,1)
+render()
+}
+
+}
+
+render()
+
+</script>
+
+</body>
+</html>
